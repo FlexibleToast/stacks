@@ -1,0 +1,23 @@
+services:
+  directus:
+    image: zot.mcdade.app/docker/directus/directus:${DIRECTUS_VERSION}
+    container_name: directus
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      KEY: ${DIRECTUS_KEY}
+      SECRET: ${DIRECTUS_SECRET}
+      DB_CLIENT: sqlite3
+      DB_FILENAME: /data/data.db
+      PUBLIC_URL: ${PUBLIC_URL}
+      ACCESS_TOKEN_TTL: 12h
+      REFRESH_TOKEN_TTL: 30d
+    volumes:
+      - ${DIRECTUS_DATA}:/data
+      - ${DIRECTUS_UPLOADS}:/directus/uploads
+      - ${DIRECTUS_BACKUP}:/backup
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8055/server/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: ${SVC_RESTART:-unless-stopped}

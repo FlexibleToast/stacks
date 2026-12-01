@@ -274,6 +274,32 @@ environment = """
 ##
 
 [[stack]]
+name = "directus-tracker-unraid"
+description = "Work tracker API (journal, weekly/team updates, customers, mentoring) with built-in MCP endpoint. Docs: https://directus.io"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+auto_update = true
+linked_repo = "kerbol-next"
+run_directory = "directus-tracker"
+file_paths = [
+  "compose.yaml",
+  "network.yaml",
+  "labels.unraid.compose.yaml"
+]
+environment = """
+  PUBLIC_URL = https://directus.mcdade.app
+  DIRECTUS_DATA = /mnt/nvme/appdata/directus
+  DIRECTUS_UPLOADS = /mnt/user/appdata/directus/uploads
+  DIRECTUS_BACKUP = /mnt/user/appdata/directus/backup
+  DIRECTUS_VERSION = 12
+  DIRECTUS_KEY = [[DIRECTUS_KEY]]
+  DIRECTUS_SECRET = [[DIR...ET]]
+"""
+
+##
+
+[[stack]]
 name = "endlessh-go-brookview"
 description = "SSH tarpit that slowly responds to brute force attempts, binding attackers indefinitely. Github: https://github.com/shizunge/endlessh-go"
 tags = ["brookview", "unraid", "sync"]

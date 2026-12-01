@@ -38,3 +38,10 @@ for separate per-profile banks.
 
 Cannot break this setup: the venv is built in the same image as the interpreter.
 That is the whole point of the derived image.
+
+NOTE (2026-11-20): upstream `:stable` venv is now **sealed** (uv-built, no pip;
+`python3 -m pip` fails in build layers). Python deps for the Hermes core venv are
+installed via the bundled uv (`/opt/hermes/tools/uv-*/uv pip install --python
+/opt/hermes/.venv …`) — see the pyyaml layer; the `import yaml` guard fails the
+build loudly if upstream relocates its toolchain. The `python3 -m venv` side-venv
+layer is unaffected.
