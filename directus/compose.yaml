@@ -5,6 +5,9 @@ services:
     user: "99:100"
     environment:
       TZ: ${TZ:-America/Chicago}
+      HOME: /tmp
+      PM2_HOME: /tmp/.pm2
+      TEMP_PATH: /tmp/.directus-temp
       KEY: ${DIRECTUS_KEY}
       SECRET: ${DIRECTUS_TOKEN_SIGNING_KEY}
       DB_CLIENT: sqlite3
