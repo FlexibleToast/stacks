@@ -274,14 +274,14 @@ environment = """
 ##
 
 [[stack]]
-name = "directus-tracker-unraid"
+name = "directus-unraid"
 description = "Work tracker API (journal, weekly/team updates, customers, mentoring) with built-in MCP endpoint. Docs: https://directus.io"
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
 auto_update = true
 linked_repo = "kerbol-next"
-run_directory = "directus-tracker"
+run_directory = "directus"
 file_paths = [
   "compose.yaml",
   "network.yaml",
@@ -294,7 +294,7 @@ environment = """
   DIRECTUS_BACKUP = /mnt/user/appdata/directus/backup
   DIRECTUS_VERSION = 12
   DIRECTUS_KEY = [[DIRECTUS_KEY]]
-  DIRECTUS_SECRET = [[DIR...ET]]
+  DIRECTUS_TOKEN_SIGNING_KEY = [[DIRECTUS_TOKEN_SIGNING_KEY]]
 """
 
 ##

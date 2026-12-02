@@ -5,7 +5,7 @@ services:
     environment:
       TZ: ${TZ:-America/Chicago}
       KEY: ${DIRECTUS_KEY}
-      SECRET: ${DIRECTUS_SECRET}
+      SECRET: ${DIRECTUS_TOKEN_SIGNING_KEY}
       DB_CLIENT: sqlite3
       DB_FILENAME: /data/data.db
       PUBLIC_URL: ${PUBLIC_URL}
