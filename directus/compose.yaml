@@ -2,6 +2,7 @@ services:
   directus:
     image: zot.mcdade.app/docker/directus/directus:${DIRECTUS_VERSION}
     container_name: directus
+    user: "99:100"
     environment:
       TZ: ${TZ:-America/Chicago}
       KEY: ${DIRECTUS_KEY}
