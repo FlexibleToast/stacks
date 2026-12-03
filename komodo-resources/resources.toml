@@ -285,7 +285,8 @@ run_directory = "directus"
 file_paths = [
   "compose.yaml",
   "network.yaml",
-  "labels.unraid.compose.yaml"
+  "labels.unraid.compose.yaml",
+  "oidc.compose.yaml"
 ]
 environment = """
   PUBLIC_URL = https://directus.mcdade.app
