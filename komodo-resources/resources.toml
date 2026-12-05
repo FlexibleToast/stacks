@@ -920,6 +920,28 @@ environment = """
 ##
 
 [[stack]]
+name = "seerr-unraid"
+description = "Media request and discovery manager for Plex, Jellyfin, and Emby; successor to Overseerr and Jellyseerr. Docs: https://docs.seerr.dev. Github: https://github.com/seerr-team/seerr"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+auto_update = true
+linked_repo = "kerbol-next"
+run_directory = "seerr"
+file_paths = [
+  "compose.yaml",
+  "unraid.network.yaml",
+  "labels.unraid.compose.yaml"
+]
+environment = """
+  CONTAINER_DATA = /mnt/user/appdata
+  SEERR_IMAGE = zot.mcdade.app/ghcr/seerr-team/seerr
+  SEERR_VERSION = v3
+"""
+
+##
+
+[[stack]]
 name = "strata-unraid"
 description = "Local AI server with OpenAI- and Anthropic-compatible APIs, SYCL engine for Intel Arc. Github: https://github.com/Niko1221/Strata"
 tags = ["unraid", "sync"]

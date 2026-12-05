@@ -1,0 +1,12 @@
+services:
+  seerr:
+    networks:
+      frontend:
+        aliases: [seerr]
+      download: {}
+
+networks:
+  frontend:
+    external: true
+  download:
+    external: true

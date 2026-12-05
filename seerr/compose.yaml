@@ -1,0 +1,18 @@
+services:
+  seerr:
+    container_name: seerr
+    image: ${SEERR_IMAGE}:${SEERR_VERSION}
+    init: true
+    restart: ${SVC_RESTART:-unless-stopped}
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      LOG_LEVEL: ${SEERR_LOG_LEVEL:-info}
+      PORT: 5055
+    volumes:
+      - ${CONTAINER_DATA}/seerr:/app/config:rw
+    healthcheck:
+      test: wget -q -O - http://localhost:5055/api/v1/settings/public
+      interval: 60s
+      retries: 5
+      start_period: 30s
+      timeout: 10s
