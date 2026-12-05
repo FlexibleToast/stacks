@@ -314,6 +314,28 @@ environment = """
 ##
 
 [[stack]]
+name = "downloaders-unraid"
+description = "Media pipeline stack, migrated incrementally from Unraid-native containers. Seerr (request/discovery, Plex/Jellyfin/Emby; successor to Overseerr+Jellyseerr, docs: https://docs.seerr.dev) is first member; *arr apps, sabnzbd, tdarr etc. join later. Github: https://github.com/seerr-team/seerr"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+auto_update = true
+linked_repo = "kerbol-next"
+run_directory = "downloaders"
+file_paths = [
+  "compose.yaml",
+  "unraid.network.yaml",
+  "labels.unraid.compose.yaml"
+]
+environment = """
+  CONTAINER_DATA = /mnt/user/appdata
+  SEERR_IMAGE = zot.mcdade.app/ghcr/seerr-team/seerr
+  SEERR_VERSION = v3
+"""
+
+##
+
+[[stack]]
 name = "endlessh-go-brookview"
 description = "SSH tarpit that slowly responds to brute force attempts, binding attackers indefinitely. Github: https://github.com/shizunge/endlessh-go"
 tags = ["brookview", "unraid", "sync"]
@@ -915,28 +937,6 @@ environment = """
   ROMM_SCREENSCRAPER_USER = FlexibleToast
   ROMM_SCREENSCRAPER_PASSWORD = [[ROMM_SCREENSCRAPER_PASSWORD]]
   ROMM_RETROACHIEVEMENTS_API_KEY = [[ROMM_RETROACHIEVEMENTS_API_KEY]]
-"""
-
-##
-
-[[stack]]
-name = "seerr-unraid"
-description = "Media request and discovery manager for Plex, Jellyfin, and Emby; successor to Overseerr and Jellyseerr. Docs: https://docs.seerr.dev. Github: https://github.com/seerr-team/seerr"
-tags = ["unraid", "sync"]
-[stack.config]
-server = "Unraid"
-auto_update = true
-linked_repo = "kerbol-next"
-run_directory = "seerr"
-file_paths = [
-  "compose.yaml",
-  "unraid.network.yaml",
-  "labels.unraid.compose.yaml"
-]
-environment = """
-  CONTAINER_DATA = /mnt/user/appdata
-  SEERR_IMAGE = zot.mcdade.app/ghcr/seerr-team/seerr
-  SEERR_VERSION = v3
 """
 
 ##
