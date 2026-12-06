@@ -1,0 +1,25 @@
+services:
+  tracefinity:
+    container_name: tracefinity
+    image: ${TRACEFINITY_IMAGE}:${TRACEFINITY_VERSION}
+    restart: ${SVC_RESTART:-unless-stopped}
+    mem_limit: 4g
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      PUID: "99"
+      PGID: "100"
+      AUTH_COOKIE_SECURE: "true"
+      TOOL_LABEL_PROVIDER: openrouter
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_URL: ${OPENROUTER_URL}
+      OPENROUTER_LABEL_MODEL: ${OPENROUTER_LABEL_MODEL}
+    volumes:
+      - ${CONTAINER_DATA}/tracefinity:/app/storage:rw
+    networks:
+      frontend:
+        aliases:
+          - tracefinity
+
+networks:
+  frontend:
+    external: true

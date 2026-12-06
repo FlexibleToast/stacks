@@ -1,0 +1,4 @@
+services:
+  tracefinity:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/tracefinity/tracefinity/HEAD/icon.svg

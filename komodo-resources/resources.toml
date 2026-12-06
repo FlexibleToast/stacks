@@ -1053,6 +1053,30 @@ environment = """
 ##
 
 [[stack]]
+name = "tracefinity-unraid"
+description = "AI-powered gridfinity bin generator: traces tool silhouettes from photos with local ONNX models (IS-Net default) and builds printable bins with STL/3MF export. Docs: https://github.com/tracefinity/tracefinity"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+auto_update = true
+linked_repo = "kerbol-next"
+run_directory = "tracefinity"
+file_paths = [
+  "compose.yaml",
+  "labels.unraid.compose.yaml"
+]
+environment = """
+  CONTAINER_DATA = /mnt/user/appdata
+  TRACEFINITY_IMAGE = zot.mcdade.app/ghcr/tracefinity/tracefinity
+  TRACEFINITY_VERSION = 0.11
+  OPENROUTER_API_KEY = [[WORKSTATION_STRATA_KEY]]
+  OPENROUTER_URL = [[WORKSTATION_STRATA_URL]]/chat/completions
+  OPENROUTER_LABEL_MODEL = [[WORKSTATION_STRATA_MODEL]]
+"""
+
+##
+
+[[stack]]
 name = "trek-unraid"
 description = "AI-powered trip planning that turns travel ideas into detailed, shareable itineraries. Docs: https://github.com/liketrek/TREK"
 tags = ["unraid", "sync"]
