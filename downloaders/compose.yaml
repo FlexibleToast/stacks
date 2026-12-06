@@ -2,6 +2,7 @@ services:
   seerr:
     container_name: seerr
     image: ${SEERR_IMAGE}:${SEERR_VERSION}
+    user: "99:100"
     init: true
     restart: ${SVC_RESTART:-unless-stopped}
     environment:
