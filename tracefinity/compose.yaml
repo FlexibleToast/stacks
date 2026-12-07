@@ -9,6 +9,8 @@ services:
       PUID: "99"
       PGID: "100"
       AUTH_COOKIE_SECURE: "true"
+      AUTH_MODE: open
+      TRACERS: ${TRACEFINITY_TRACERS:-isnet}
       TOOL_LABEL_PROVIDER: openrouter
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
       OPENROUTER_URL: ${OPENROUTER_URL}
