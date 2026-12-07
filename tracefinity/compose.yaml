@@ -10,6 +10,7 @@ services:
       PGID: "100"
       AUTH_COOKIE_SECURE: "true"
       AUTH_MODE: open
+      AUTH_ALLOW_ACCOUNT_DATA_WITHOUT_LOGIN: "true"
       TRACERS: ${TRACEFINITY_TRACERS:-isnet}
       TOOL_LABEL_PROVIDER: openrouter
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
