@@ -37,7 +37,7 @@ services:
       MACHINE_LEARNING_PORT: ${MACHINE_LEARNING_PORT:-3003}
       MACHINE_LEARNING_WORKERS: ${MACHINE_LEARNING_WORKERS:-1}
       MACHINE_LEARNING_WORKER_TIMEOUT: ${MACHINE_LEARNING_WORKER_TIMEOUT:-120}
-      DOCKER_MODS: ${DOCKER_MODS:-zot.mcdade.app/docker/imagegenius/mods:universal-redis}
+      DOCKER_MODS: ${DOCKER_MODS:-imagegenius/mods:universal-redis}
       PUID: ${PUID:-99}
       PGID: ${PGID:-100}
       UMASK: ${UMASK:-022}
@@ -45,6 +45,7 @@ services:
       - ${IMMICH_PHOTOS_DIR}:/photos:rw
       - ${CONTAINER_DATA}/immich/libraries:/libraries:rw
       - ${CONTAINER_DATA}/immich/config:/config:rw
+      - ${CONTAINER_DATA}/immich/modcache:/modcache:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/server/ping"]
       interval: 30s
