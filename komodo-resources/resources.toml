@@ -336,20 +336,6 @@ environment = """
 ##
 
 [[stack]]
-name = "endlessh-go-brookview"
-description = "SSH tarpit that slowly responds to brute force attempts, binding attackers indefinitely. Github: https://github.com/shizunge/endlessh-go"
-tags = ["brookview", "unraid", "sync"]
-[stack.config]
-server = "Brookview MicroOS"
-linked_repo = "kerbol-next"
-run_directory = "endlessh-go"
-environment = """
-  ENDLESSH_IMAGE_TAG = latest
-"""
-
-##
-
-[[stack]]
 name = "forgejo-unraid"
 description = "Self-hosted Git service with built-in CI. Includes a standard runner (host Docker socket) and a privileged docker-in-docker runner. Docs: https://forgejo.org. Github: https://github.com/forgejo/forgejo"
 tags = ["unraid", "sync"]

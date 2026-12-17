@@ -101,14 +101,6 @@ Dynamic DNS client supporting over 70 providers for automatic domain updates.
 
 ---
 
-#### Endlessh
-SSH tarpit that slowly responds to brute force attempts, binding attackers indefinitely.
-
-**Features**: Rate limiting, geoIP support, Prometheus metrics
-**Ports**: 2222 (SSH), 2112 (metrics)
-
----
-
 #### Tunnel
 Cloudflare Tunnel for secure reverse proxy and remote access.
 
@@ -428,7 +420,6 @@ stacks/
 ├── borgserver/            # Backup server
 ├── borgmatic/             # Backup client
 ├── ddns-updater/          # Dynamic DNS
-├── endlessh-go/           # SSH tarpit
 ├── immich/                # Photo backup
 ├── kuma/                  # Uptime monitoring
 ├── ollama/                # LLM hosting
