@@ -13,7 +13,7 @@ services:
       - ./credentials.json:/etc/zot/credentials.json:ro
       - ./sync-credentials.json:/etc/zot/sync-credentials.json:ro
     healthcheck:
-      test: ["CMD", "/usr/bin/zot", "healthcheck", "/etc/zot/config.json"]
+      test: ["CMD", "/usr/local/bin/zot-linux-amd64", "healthcheck", "--url", "http://127.0.0.1:8080/readyz"]
       interval: 10s
       timeout: 5s
       retries: 10
