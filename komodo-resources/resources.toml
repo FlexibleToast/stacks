@@ -426,7 +426,9 @@ environment = """
   IMMICH_PHOTOS_DIR = /mnt/user/immich-images
   POSTGRES_PASSWORD = [[IMMICH_POSTGRES_PASSWORD]]
   REDIS_PASSWORD = ""
+  IMMICH_POSTGRES_IMAGE = zot.mcdade.app/ghcr/immich-app/postgres
   IMMICH_POSTGRES_VERSION = 16-vectorchord0.4.2
+  IMMICH_IMAGE = zot.mcdade.app/ghcr/imagegenius/immich
   IMMICH_VERSION = 3
 """
 

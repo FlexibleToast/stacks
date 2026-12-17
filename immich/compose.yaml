@@ -1,7 +1,7 @@
 services:
   immich-postgresql:
     container_name: immich-postgresql
-    image: ghcr.io/immich-app/postgres:${IMMICH_POSTGRES_VERSION}
+    image: ${IMMICH_POSTGRES_IMAGE}:${IMMICH_POSTGRES_VERSION}
     restart: ${IMMICH_POSTGRES_RESTART:-unless-stopped}
     environment:
       TZ: ${TZ:-America/Chicago}
@@ -19,7 +19,7 @@ services:
 
   immich:
     container_name: immich
-    image: ghcr.io/imagegenius/immich:${IMMICH_VERSION}
+    image: ${IMMICH_IMAGE}:${IMMICH_VERSION}
     restart: ${IMMICH_RESTART:-unless-stopped}
     depends_on:
       - immich-postgresql
@@ -37,7 +37,7 @@ services:
       MACHINE_LEARNING_PORT: ${MACHINE_LEARNING_PORT:-3003}
       MACHINE_LEARNING_WORKERS: ${MACHINE_LEARNING_WORKERS:-1}
       MACHINE_LEARNING_WORKER_TIMEOUT: ${MACHINE_LEARNING_WORKER_TIMEOUT:-120}
-      DOCKER_MODS: ${DOCKER_MODS:-imagegenius/mods:universal-redis}
+      DOCKER_MODS: ${DOCKER_MODS:-zot.mcdade.app/docker/imagegenius/mods:universal-redis}
       PUID: ${PUID:-99}
       PGID: ${PGID:-100}
       UMASK: ${UMASK:-022}

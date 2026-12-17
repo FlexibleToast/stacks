@@ -52,6 +52,7 @@
         "redhat": { "anonymousPolicy": [], "policies": [{ "groups": ["redhat"], "actions": ["read", "create", "update", "delete"] }] },
         "redhat/**": { "anonymousPolicy": [], "policies": [{ "groups": ["redhat"], "actions": ["read", "create", "update", "delete"] }] },
         "docker/**": { "anonymousPolicy": [], "defaultPolicy": ["read"] },
+        "docker/imagegenius/**": { "anonymousPolicy": ["read"], "defaultPolicy": ["read"] },
         "ghcr/**": { "anonymousPolicy": [], "defaultPolicy": ["read"] },
         "quay/**": { "anonymousPolicy": [], "defaultPolicy": ["read"] },
         "forgejo/**": { "anonymousPolicy": [], "defaultPolicy": ["read"] }
@@ -114,6 +115,14 @@
           "manifestCheckInterval": "120h",
           "content": [
             { "prefix": "/**", "destination": "/docker" }
+          ]
+        },
+        {
+          "urls": ["https://docker.io"],
+          "onDemand": true,
+          "pollInterval": "24h",
+          "content": [
+            { "prefix": "/imagegenius/mods", "destination": "/docker", "tags": { "regex": "^universal-" } }
           ]
         }
       ]
