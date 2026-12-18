@@ -153,6 +153,36 @@ environment = """
 ##
 
 [[stack]]
+name = "bookorbit-unraid"
+description = "Self-hosted library and reading platform for ebooks, PDFs, audiobooks and comics with built-in readers, four-way device sync (web, mobile, Kobo, KOReader), metadata providers, book requests, and native import from Grimmory. Docs: https://bookorbit.app. Github: https://github.com/bookorbit/bookorbit"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+poll_for_updates = true
+linked_repo = "kerbol-next"
+run_directory = "bookorbit"
+file_paths = [
+  "compose.yaml",
+  "unraid.mounts.yaml",
+  "unraid.network.yaml",
+  "labels.unraid.compose.yaml"
+]
+registry_provider = "zot.mcdade.app"
+environment = """
+  CONTAINER_DATA = /mnt/user/appdata
+  BOOKORBIT_APP_URL = https://books.mcdade.app
+  BOOKORBIT_IMAGE = zot.mcdade.app/ghcr/bookorbit/bookorbit
+  BOOKORBIT_VERSION = latest
+  BOOKORBIT_POSTGRES_IMAGE = zot.mcdade.app/docker/pgvector/pgvector
+  BOOKORBIT_POSTGRES_VERSION = pg18-trixie
+  BOOKORBIT_DB_PASSWORD = [[BOOKORBIT_DB_PASSWORD]]
+  BOOKORBIT_TOKEN_SIGNING_KEY = [[BOOKORBIT_TOKEN_SIGNING_KEY]]
+  BOOKORBIT_SETUP_TOKEN = [[BOOKORBIT_SETUP_TOKEN]]
+"""
+
+##
+
+[[stack]]
 name = "borgmatic-container-pi"
 description = "Automated backup client using BorgBackup for data protection. Docs: https://torsion.org/borgmatic"
 tags = ["container-pi4-1", "sync"]
@@ -203,35 +233,6 @@ environment = """
   CONTAINER_DATA = /mnt/pool-0/container-data
   BORGSERVER_BACKUP_DIR = /mnt/pool-0/borg
   BORGSERVER_VERSION = latest
-"""
-
-##
-
-[[stack]]
-name = "bookorbit-unraid"
-description = "Self-hosted library and reading platform for ebooks, PDFs, audiobooks and comics with built-in readers, four-way device sync (web, mobile, Kobo, KOReader), metadata providers, book requests, and native import from Grimmory. Docs: https://bookorbit.app. Github: https://github.com/bookorbit/bookorbit"
-tags = ["unraid", "sync"]
-[stack.config]
-server = "Unraid"
-poll_for_updates = true
-linked_repo = "kerbol-next"
-run_directory = "bookorbit"
-file_paths = [
-  "compose.yaml",
-  "unraid.mounts.yaml",
-  "unraid.network.yaml",
-  "labels.unraid.compose.yaml"
-]
-environment = """
-  CONTAINER_DATA = /mnt/user/appdata
-  BOOKORBIT_APP_URL = https://books.mcdade.app
-  BOOKORBIT_IMAGE = zot.mcdade.app/ghcr/bookorbit/bookorbit
-  BOOKORBIT_VERSION = latest
-  BOOKORBIT_POSTGRES_IMAGE = zot.mcdade.app/docker/pgvector/pgvector
-  BOOKORBIT_POSTGRES_VERSION = pg18-trixie
-  BOOKORBIT_DB_PASSWORD = [[BOOKORBIT_DB_PASSWORD]]
-  BOOKORBIT_TOKEN_SIGNING_KEY = [[BOOKORBIT_TOKEN_SIGNING_KEY]]
-  BOOKORBIT_SETUP_TOKEN = [[BOOKORBIT_SETUP_TOKEN]]
 """
 
 ##
