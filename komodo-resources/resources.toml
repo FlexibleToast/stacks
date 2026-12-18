@@ -168,6 +168,7 @@ file_paths = [
   "labels.unraid.compose.yaml"
 ]
 registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
   BOOKORBIT_APP_URL = https://books.mcdade.app
