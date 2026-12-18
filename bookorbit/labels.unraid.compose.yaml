@@ -1,0 +1,7 @@
+services:
+  bookorbit:
+    labels:
+      net.unraid.docker.icon: https://bookorbit.app/favicon.svg
+  bookorbit-postgres:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/selfhst/icons/main/svg/postgresql.svg
