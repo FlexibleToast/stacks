@@ -310,6 +310,8 @@ description = "Work tracker API (journal, weekly/team updates, customers, mentor
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "directus"
@@ -350,6 +352,8 @@ description = "Media pipeline stack, migrated incrementally from Unraid-native c
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "downloaders"
@@ -429,6 +433,8 @@ tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
 poll_for_updates = true
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "immich"
@@ -1077,6 +1083,8 @@ description = "AI-powered gridfinity bin generator: traces tool silhouettes from
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "tracefinity"
