@@ -12,6 +12,7 @@ services:
     environment:
       TZ: ${TZ:-America/Chicago}
       PORT: 3000
+      POSTGRES_HOST: bookorbit-postgres
       POSTGRES_USER: ${BOOKORBIT_DB_USER:-bookorbit}
       POSTGRES_PASSWORD: ${BOOKORBIT_DB_PASSWORD}
       POSTGRES_DB: ${BOOKORBIT_DB_NAME:-bookorbit}
