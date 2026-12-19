@@ -3,7 +3,6 @@ services:
     networks:
       - frontend
       - backend
-      - grimmory_backend
   bookorbit-postgres:
     networks:
       - backend
@@ -12,6 +11,3 @@ networks:
   frontend:
     external: true
   backend:
-  grimmory_backend:
-    external: true
-    name: grimmory-unraid_backend

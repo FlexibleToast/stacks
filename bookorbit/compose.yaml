@@ -4,8 +4,6 @@ services:
     image: ${BOOKORBIT_IMAGE}:${BOOKORBIT_VERSION}
     restart: ${BOOKORBIT_RESTART:-unless-stopped}
     init: true
-    ports:
-      - 3001:3000
     depends_on:
       bookorbit-postgres:
         condition: service_healthy
