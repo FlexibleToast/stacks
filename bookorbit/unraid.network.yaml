@@ -1,6 +1,7 @@
 services:
   bookorbit:
     networks:
+      - download
       - frontend
       - backend
   bookorbit-postgres:
@@ -8,6 +9,8 @@ services:
       - backend
 
 networks:
+  download:
+    external: true
   frontend:
     external: true
   backend:
