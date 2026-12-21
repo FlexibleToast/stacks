@@ -1,9 +1,0 @@
-services:
-  directus:
-    networks:
-      frontend:
-        aliases: [directus]
-
-networks:
-  frontend:
-    external: true
