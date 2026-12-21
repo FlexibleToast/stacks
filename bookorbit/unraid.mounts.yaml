@@ -6,3 +6,4 @@ services:
       - /mnt/user/media/Audio_Books:/audiobooks:rw
       - /mnt/user/media/Adult_Books:/adult_books:rw
       - /mnt/user/downloads/complete/books:/bookdrop:rw
+      - /mnt/user/downloads:/downloads:rw
