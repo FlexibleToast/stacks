@@ -590,7 +590,10 @@ file_paths = [
 config_files = [
   { path = "model.ini", services = ["llamacpp"] }
 ]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
+  LLAMACPP_IMAGE = zot.mcdade.app/ghcr/ggml-org/llama.cpp
   LLAMACPP_VERSION = server-intel
   LLAMACPP_PORT = 8080
   LLAMACPP_MEMORY = 140g
