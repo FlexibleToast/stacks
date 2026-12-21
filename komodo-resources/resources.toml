@@ -309,55 +309,11 @@ environment = """
 ##
 
 [[stack]]
-name = "directus-unraid"
-description = "Work tracker API (journal, weekly/team updates, customers, mentoring) with built-in MCP endpoint. Docs: https://directus.io"
-tags = ["unraid", "sync"]
-[stack.config]
-server = "Unraid"
-registry_provider = "zot.mcdade.app"
-registry_account = "FlexibleToast"
-auto_update = true
-linked_repo = "kerbol-next"
-run_directory = "directus"
-file_paths = [
-  "compose.yaml",
-  "network.yaml",
-  "labels.unraid.compose.yaml",
-  "oidc.compose.yaml"
-]
-environment = """
-  PUBLIC_URL = https://directus.mcdade.app
-  DIRECTUS_DATA = /mnt/nvme/appdata/directus
-  DIRECTUS_UPLOADS = /mnt/user/appdata/directus/uploads
-  DIRECTUS_BACKUP = /mnt/user/appdata/directus/backup
-  DIRECTUS_VERSION = 12
-  DIRECTUS_KEY = [[DIRECTUS_KEY]]
-  DIRECTUS_TOKEN_SIGNING_KEY = [[DIRECTUS_TOKEN_SIGNING_KEY]]
-  AUTH_PROVIDERS="authentik"
-  AUTH_AUTHENTIK_DRIVER="openid"
-  AUTH_AUTHENTIK_ISSUER_URL=https://auth.mcdade.app/application/o/directus/.well-known/openid-configuration
-  AUTH_AUTHENTIK_CLIENT_ID=IeEONG5EHNMLAATHh0x4JlCKLxuKyIUFoCnmREpU
-  AUTH_AUTHENTIK_CLIENT_SECRET=[[DIRECTUS_OIDC_CLIENT_SECRET]]
-  AUTH_AUTHENTIK_IDENTIFIER_KEY="email"
-  AUTH_AUTHENTIK_SYNC_USER_INFO = true
-  AUTH_AUTHENTIK_LABEL="Authentik"
-  AUTH_AUTHENTIK_ISSUER_DISCOVERY_MUST_SUCCEED = true
-  AUTH_AUTHENTIK_CLIENT_HTTP_TIMEOUT = 10000
-  AUTH_AUTHENTIK_ALLOW_PUBLIC_REGISTRATION=true
-  AUTH_AUTHENTIK_ROLE_MAPPING=json:{"home-admins":"9ed778cf-8e36-4fa8-87b0-329d5c144841"}
-  AUTH_DISABLE_DEFAULT = true
-"""
-
-##
-
-[[stack]]
 name = "downloaders-unraid"
 description = "Media pipeline stack, migrated incrementally from Unraid-native containers. Seerr (request/discovery, Plex/Jellyfin/Emby; successor to Overseerr+Jellyseerr, docs: https://docs.seerr.dev) is first member; *arr apps, sabnzbd, tdarr etc. join later. Github: https://github.com/seerr-team/seerr"
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
-registry_provider = "zot.mcdade.app"
-registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "downloaders"
@@ -366,6 +322,8 @@ file_paths = [
   "unraid.network.yaml",
   "labels.unraid.compose.yaml"
 ]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
   SEERR_IMAGE = zot.mcdade.app/ghcr/seerr-team/seerr
@@ -437,8 +395,6 @@ tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
 poll_for_updates = true
-registry_provider = "zot.mcdade.app"
-registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "immich"
@@ -448,6 +404,8 @@ file_paths = [
   "intel.unraid.yaml",
   "labels.unraid.compose.yaml"
 ]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
   IMMICH_PHOTOS_DIR = /mnt/user/immich-images
@@ -908,35 +866,6 @@ environment = """
 ##
 
 [[stack]]
-name = "quay"
-description = "Self-hosted Docker registry with built-in security scanning. Docs: https://quay.io. Github: https://github.com/quay/quay"
-tags = ["unraid", "sync"]
-[stack.config]
-server = "Unraid"
-auto_update = true
-linked_repo = "kerbol-next"
-run_directory = "quay"
-file_paths = [
-  "compose.yaml",
-  "frontend-network.compose.yaml",
-  "labels.unraid.compose.yaml"
-]
-environment = """
-  # VARIABLE = value
-  POSTGRES_VERSION = 17-alpine
-  CLAIR_VERSION = 4.9.0
-  QUAY_VERSION = 3.18.0
-  QUAY_STORAGE = /mnt/user/quay
-  CONTAINER_DATA = /mnt/user/appdata
-  POSTGRES_PASSWORD = [[QUAY_POSTGRES_PASSWORD]]
-  REDIS_PASSWORD = [[QUAY_REDIS_PASSWORD]]
-  QUAY_MIRROR_REPLICAS = 1
-  REDIS_VERSION = latest
-"""
-
-##
-
-[[stack]]
 name = "romm-unraid"
 description = "ROM Manager (RomM) for browsing, enriching, and playing game ROM collections with metadata scraping, OIDC auth, and a clean web UI. Docs: https://docs.romm.app. Github: https://github.com/rommapp/romm"
 tags = ["unraid", "sync"]
@@ -966,35 +895,6 @@ environment = """
   ROMM_SCREENSCRAPER_USER = FlexibleToast
   ROMM_SCREENSCRAPER_PASSWORD = [[ROMM_SCREENSCRAPER_PASSWORD]]
   ROMM_RETROACHIEVEMENTS_API_KEY = [[ROMM_RETROACHIEVEMENTS_API_KEY]]
-"""
-
-##
-
-[[stack]]
-name = "strata-unraid"
-description = "Local AI server with OpenAI- and Anthropic-compatible APIs, SYCL engine for Intel Arc. Github: https://github.com/Niko1221/Strata"
-tags = ["unraid", "sync"]
-[stack.config]
-server = "Unraid"
-auto_update = true
-linked_repo = "kerbol-next"
-run_directory = "strata"
-file_paths = [
-  "compose.yaml",
-  "intel.unraid.compose.yaml",
-  "unraid.network.yaml",
-  "labels.unraid.compose.yaml"
-]
-environment = """
-  CONTAINER_DATA = /mnt/user/appdata
-  STRATA_VERSION = latest-sycl
-  STRATA_FAMILY = qwen
-  STRATA_MODEL = IQ3_S
-  STRATA_MODEL_PATH = /data/Strata-data/models/IQ3_S
-  STRATA_CONTEXT = 256k
-  STRATA_VISION = off
-  STRATA_TUNE = skip
-  STRATA_API_KEY = [[STRATA_API_KEY]]
 """
 
 ##
@@ -1087,8 +987,6 @@ description = "AI-powered gridfinity bin generator: traces tool silhouettes from
 tags = ["unraid", "sync"]
 [stack.config]
 server = "Unraid"
-registry_provider = "zot.mcdade.app"
-registry_account = "FlexibleToast"
 auto_update = true
 linked_repo = "kerbol-next"
 run_directory = "tracefinity"
@@ -1096,6 +994,8 @@ file_paths = [
   "compose.yaml",
   "labels.unraid.compose.yaml"
 ]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
   TRACEFINITY_IMAGE = zot.mcdade.app/ghcr/tracefinity/tracefinity
@@ -1224,25 +1124,6 @@ environment = """
   SMTP_FROM=[[EMAIL]]
   SMTP_USERNAME=[[EMAIL]]
   SMTP_PASSWORD="[[SMTP_PASSWORD]]"
-"""
-
-##
-
-[[stack]]
-name = "watchtower-container-pi"
-description = "Automated Docker container update manager that pulls new images and recreates containers. Docs: https://containrrr.dev/watchtower"
-tags = ["container-pi4-1", "sync"]
-[stack.config]
-server = "Container Pi4 1"
-linked_repo = "stacks"
-run_directory = "watchtower"
-environment = """
-  # VARIABLE = value
-  EMAIL = [[EMAIL]]
-  EMAIL_PASS = [[EMAIL_PASS]]
-  SCHEDULE = "* 0 7 * * MON"
-  SUBJECT_TAG = "Container Pi"
-  WATCHTOWER_VERSION = latest
 """
 
 ##
