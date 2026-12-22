@@ -1210,27 +1210,6 @@ environment = """
 ##
 
 [[build]]
-name = "clair"
-tags = ["unraid", "build", "sync"]
-[build.config]
-builder = "Unraid"
-version = "4.9.0"
-auto_increment_version = false
-git_account = "FlexibleToast"
-repo = "FlexibleToast/stacks"
-branch = "kerbol-next"
-build_path = "clair"
-dockerfile_path = "Containerfile"
-image_registry = [
-  { domain = "zot.mcdade.app", account = "FlexibleToast", organization = "homeserver" }
-]
-labels = """
-quay.expires-after=4w
-"""
-
-##
-
-[[build]]
 name = "hermes"
 tags = ["unraid", "build", "sync"]
 [build.config]
@@ -1241,42 +1220,6 @@ dockerfile_path = "Containerfile"
 image_registry = [
   { domain = "zot.mcdade.app", account = "FlexibleToast", organization = "homeserver" }
 ]
-
-##
-
-[[build]]
-name = "proxmoxmcp-plus"
-tags = ["unraid", "build", "sync"]
-[build.config]
-builder = "Unraid"
-image_name = "proxmox-mcp-api"
-repo = "RekklesNA/ProxmoxMCP-Plus"
-image_registry = [
-  { domain = "quay.mcdade.app", account = "$app", organization = "homeserver" }
-]
-labels = """
-  # your.docker.label: value
-quay.expires-after=4w
-"""
-
-##
-
-[[build]]
-name = "redhat-knowledge"
-tags = ["unraid", "build", "sync"]
-[build.config]
-builder = "Unraid"
-git_account = "FlexibleToast"
-repo = "FlexibleToast/stacks"
-branch = "kerbol-next"
-build_path = "redhat-knowledge"
-dockerfile_path = "Containerfile"
-image_registry = [
-  { domain = "quay.mcdade.app", account = "$app", organization = "homeserver" }
-]
-labels = """
-quay.expires-after=4w
-"""
 
 ##
 
@@ -1353,6 +1296,20 @@ description = "Pulls and auto updates Stacks and Deployments using 'poll_for_upd
 tags = ["system", "sync"]
 config.schedule_alert = false
 config.schedule = "Every Friday at 01:15"
+
+[[procedure.config.stage]]
+name = "Stage 1"
+enabled = true
+executions = [
+  { execution.type = "GlobalAutoUpdate", execution.params.skip_auto_update = false, enabled = true }
+]
+
+##
+
+[[procedure]]
+name = "Update All Containers"
+tags = ["system", "sync"]
+config.schedule = "Every Saturday at 6am"
 
 [[procedure.config.stage]]
 name = "Stage 1"
