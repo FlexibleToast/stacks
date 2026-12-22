@@ -47,7 +47,7 @@ services:
 
   romm-mariadb:
     container_name: romm-mariadb
-    image: lscr.io/linuxserver/mariadb:${ROMM_MARIADB_VERSION}
+    image: ${ROMM_MARIADB_IMAGE}:${ROMM_MARIADB_VERSION}
     restart: ${RESTART:-unless-stopped}
     environment:
       TZ: ${TZ:-America/Chicago}

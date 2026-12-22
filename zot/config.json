@@ -118,11 +118,11 @@
           ]
         },
         {
-          "urls": ["https://docker.io"],
+          "urls": ["https://lscr.io"],
           "onDemand": true,
-          "pollInterval": "24h",
+          "manifestCheckInterval": "120h",
           "content": [
-            { "prefix": "/imagegenius/mods", "destination": "/docker", "tags": { "regex": "^universal-" } }
+            { "prefix": "/**", "destination": "/lscr" }
           ]
         }
       ]
