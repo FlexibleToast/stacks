@@ -883,11 +883,13 @@ file_paths = [
   "unraid.network.yaml",
   "labels.unraid.compose.yaml"
 ]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
   ROMM_IMAGE = zot.mcdade.app/docker/rommapp/romm
-  ROMM_VERSION = 5.4
-  ROMM_MARIADB_IMAGE = lscr.io/linuxserver/mariadb
+  ROMM_VERSION = 5.5
+  ROMM_MARIADB_IMAGE = zot.mcdade.app/lscr/linuxserver/mariadb
   ROMM_MARIADB_VERSION = latest
   ROMM_DB_PASSWORD = [[ROMM_DB_PASSWORD]]
   ROMM_MYSQL_ROOT_PASSWORD = [[ROMM_MYSQL_ROOT_PASSWORD]]
