@@ -885,7 +885,8 @@ file_paths = [
 ]
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
-  ROMM_VERSION = 5
+  ROMM_IMAGE = zot.mcdade.app/docker/rommapp/romm
+  ROMM_VERSION = 5.3
   ROMM_MARIADB_VERSION = latest
   ROMM_DB_PASSWORD = [[ROMM_DB_PASSWORD]]
   ROMM_MYSQL_ROOT_PASSWORD = [[ROMM_MYSQL_ROOT_PASSWORD]]

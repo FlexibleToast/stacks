@@ -1,7 +1,7 @@
 services:
   romm:
     container_name: romm
-    image: rommapp/romm:${ROMM_VERSION}
+    image: ${ROMM_IMAGE}:${ROMM_VERSION}
     restart: ${RESTART:-unless-stopped}
     depends_on:
       romm-mariadb:
