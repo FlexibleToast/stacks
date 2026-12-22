@@ -861,8 +861,11 @@ server = "Unraid"
 linked_repo = "kerbol-next"
 run_directory = "plex"
 file_paths = ["compose.yaml"]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
+  PLEX_IMAGE = zot.mcdade.app/lscr/linuxserver/plex
   PLEX_VERSION = latest
 """
 

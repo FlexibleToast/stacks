@@ -1,7 +1,7 @@
 services:
   plex:
     container_name: plex
-    image: lscr.io/linuxserver/plex:${PLEX_VERSION}
+    image: ${PLEX_IMAGE}:${PLEX_VERSION}
     network_mode: host
     devices:
       - "/dev/dri/renderD129:/dev/dri/renderD129"
