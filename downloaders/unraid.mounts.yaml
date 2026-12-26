@@ -8,4 +8,4 @@ services:
   lazylibrarian-adult:
     volumes:
       - /mnt/user/downloads:/downloads:rw
-      - /mnt/user/media/Adult:/adult:rw
+      - /mnt/user/xxx/Adult:/adult:rw
