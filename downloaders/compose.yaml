@@ -20,13 +20,18 @@ services:
   lazylibrarian:
     container_name: lazylibrarian
     image: ${LAZYLIBRARIAN_IMAGE}:${LAZYLIBRARIAN_VERSION}
-    user: "99:100"
     restart: ${SVC_RESTART:-unless-stopped}
     environment:
       TZ: ${TZ:-America/Chicago}
+      PUID: "99"
+      PGID: "100"
     volumes:
       - ${CONTAINER_DATA}/lazylibrarian:/config:rw
       - ${DOWNLOADS_DIR}:/downloads:rw
+      - ${BOOKS_DIR}:/books:rw
+      - ${MAGAZINES_DIR}:/magazines:rw
+      - ${COMICS_DIR}:/comics:rw
+      - ${ADULT_BOOKS_DIR}:/adult_books:rw
     healthcheck:
       test: curl -fsS http://localhost:5299/home
       interval: 60s
