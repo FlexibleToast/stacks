@@ -21,7 +21,6 @@ services:
     container_name: lazylibrarian
     image: ${LAZYLIBRARIAN_IMAGE}:${LAZYLIBRARIAN_VERSION}
     user: "99:100"
-    init: true
     restart: ${SVC_RESTART:-unless-stopped}
     environment:
       TZ: ${TZ:-America/Chicago}
