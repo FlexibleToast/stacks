@@ -27,11 +27,6 @@ services:
       PGID: "100"
     volumes:
       - ${CONTAINER_DATA}/lazylibrarian:/config:rw
-      - ${DOWNLOADS_DIR}:/downloads:rw
-      - ${BOOKS_DIR}:/books:rw
-      - ${MAGAZINES_DIR}:/magazines:rw
-      - ${COMICS_DIR}:/comics:rw
-      - ${ADULT_BOOKS_DIR}:/adult_books:rw
     healthcheck:
       test: curl -fsS http://localhost:5299/home
       interval: 60s
