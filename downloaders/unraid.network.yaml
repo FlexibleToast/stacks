@@ -9,6 +9,11 @@ services:
       frontend:
         aliases: [lazylibrarian]
       download: {}
+  lazylibrarian-adult:
+    networks:
+      frontend:
+        aliases: [lazylibrarian-adult]
+      download: {}
 
 networks:
   frontend:
