@@ -5,4 +5,7 @@ services:
       - /mnt/user/media/Books:/books:rw
       - /mnt/user/media/Magazines:/magazines:rw
       - /mnt/user/media/Comics:/comics:rw
+  lazylibrarian-adult:
+    volumes:
+      - /mnt/user/downloads:/downloads:rw
       - /mnt/user/media/Adult:/adult:rw
