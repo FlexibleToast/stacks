@@ -326,6 +326,9 @@ registry_provider = "zot.mcdade.app"
 registry_account = "FlexibleToast"
 environment = """
   CONTAINER_DATA = /mnt/user/appdata
+  DOWNLOADS_DIR = /mnt/user/downloads
+  LAZYLIBRARIAN_IMAGE = zot.mcdade.app/lscr/linuxserver/lazylibrarian
+  LAZYLIBRARIAN_VERSION = latest
   SEERR_IMAGE = zot.mcdade.app/ghcr/seerr-team/seerr
   SEERR_VERSION = v3
 """

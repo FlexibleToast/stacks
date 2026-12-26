@@ -4,6 +4,11 @@ services:
       frontend:
         aliases: [seerr]
       download: {}
+  lazylibrarian:
+    networks:
+      frontend:
+        aliases: [lazylibrarian]
+      download: {}
 
 networks:
   frontend:

@@ -2,3 +2,6 @@ services:
   seerr:
     labels:
       net.unraid.docker.icon: https://raw.githubusercontent.com/selfhst/icons/main/svg/seerr.svg
+  lazylibrarian:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lazylibrarian-icon.png
