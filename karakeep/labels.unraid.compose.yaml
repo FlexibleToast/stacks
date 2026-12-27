@@ -1,0 +1,11 @@
+services:
+  karakeep:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/selfhst/icons/main/svg/karakeep.svg
+  karakeep-meilisearch:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/selfhst/icons/main/svg/meilisearch.svg
+
+  browserless:
+    labels:
+      net.unraid.docker.icon: https://raw.githubusercontent.com/masterwishx/unraid-templates/main/images/browserless_logo.png

@@ -1,0 +1,49 @@
+services:
+  karakeep:
+    container_name: karakeep
+    image: ${KARAKEEP_IMAGE}:${KARAKEEP_VERSION}
+    restart: ${KARAKEEP_RESTART:-unless-stopped}
+    depends_on:
+      karakeep-meilisearch:
+        condition: service_started
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      DATA_DIR: /data
+      NEXTAUTH_URL: ${KARAKEEP_APP_URL}
+      NEXTAUTH_SECRET: ${KARAKEEP_NEXTAUTH_SECRET}
+      DISABLE_SIGNUPS: "false"
+      DISABLE_PASSWORD_AUTH: "true"
+      MEILI_ADDR: http://karakeep-meilisearch:7700
+      MEILI_MASTER_KEY: ${KARAKEEP_MEILI_KEY}
+      BROWSER_WEBSOCKET_URL: ws://browserless:3000/chromium/playwright?token=${KARAKEEP_BROWSER_TOKEN}
+      BROWSER_CONNECT_ONDEMAND: "true"
+    volumes:
+      - ${CONTAINER_DATA}/karakeep:/data:rw
+
+  browserless:
+    container_name: browserless
+    image: ${BROWSERLESS_IMAGE}:${BROWSERLESS_VERSION}
+    restart: ${KARAKEEP_RESTART:-unless-stopped}
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      TOKEN: ${KARAKEEP_BROWSER_TOKEN}
+      CONCURRENT: "10"
+      SCREEN_WIDTH: "2560"
+      SCREEN_HEIGHT: "1440"
+      SCREEN_DEPTH: "16"
+      TIMEOUT: "300000"
+      ENABLE_DEBUGGER: "false"
+
+  karakeep-meilisearch:
+    container_name: karakeep-meilisearch
+    image: ${KARAKEEP_MEILI_IMAGE}:${KARAKEEP_MEILI_VERSION}
+    restart: ${KARAKEEP_RESTART:-unless-stopped}
+    user: "99:100"
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      MEILI_MASTER_KEY: ${KARAKEEP_MEILI_KEY}
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_ENV: production
+      MEILI_HTTP_ADDR: 0.0.0.0:7700
+    volumes:
+      - ${CONTAINER_DATA}/karakeep/meili:/meili_data:rw

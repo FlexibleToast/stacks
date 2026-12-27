@@ -1,0 +1,23 @@
+services:
+  # Frontend/ai are shared Unraid networks (external). backend is the
+  # project-local compose network carrying karakeep <-> meilisearch <->
+  # browserless traffic. browserless is part of this stack now, so the
+  # old aliased external join to the native 'backend' net is gone.
+  karakeep:
+    networks:
+      - frontend
+      - ai
+      - backend
+  karakeep-meilisearch:
+    networks:
+      - backend
+  browserless:
+    networks:
+      - backend
+
+networks:
+  frontend:
+    external: true
+  ai:
+    external: true
+  backend:

@@ -423,6 +423,54 @@ environment = """
 ##
 
 [[stack]]
+name = "karakeep-unraid"
+description = "AI-powered bookmark and read-it-later manager with automatic tagging, summarization, semantic search, and full-page archives. Bundles its browserless Chromium crawler as a stack service (its sole consumer); authenticates through Authentik OIDC, indexes with Meilisearch, and runs inference and embeddings against the llamacpp stack (OpenAI-compatible API). Docs: https://docs.karakeep.com. Github: https://github.com/karakeep-app/karakeep"
+tags = ["unraid", "sync"]
+[stack.config]
+server = "Unraid"
+poll_for_updates = true
+linked_repo = "kerbol-next"
+run_directory = "karakeep"
+file_paths = [
+  "compose.yaml",
+  "oidc.compose.yaml",
+  "inference.compose.yaml",
+  "unraid.network.yaml",
+  "labels.unraid.compose.yaml"
+]
+registry_provider = "zot.mcdade.app"
+registry_account = "FlexibleToast"
+environment = """
+  CONTAINER_DATA = /mnt/user/appdata
+  BROWSERLESS_IMAGE = zot.mcdade.app/ghcr/browserless/chromium
+  BROWSERLESS_VERSION = latest
+  KARAKEEP_APP_URL = https://karakeep.mcdade.app
+  KARAKEEP_IMAGE = zot.mcdade.app/ghcr/karakeep-app/karakeep
+  KARAKEEP_VERSION = release
+  KARAKEEP_MEILI_IMAGE = zot.mcdade.app/docker/getmeili/meilisearch
+  KARAKEEP_MEILI_VERSION = v1.14
+  KARAKEEP_MEILI_KEY = [[KARAKEEP_MEILI_KEY]]
+  KARAKEEP_NEXTAUTH_SECRET = [[KARAKEEP_NEXTAUTH_SECRET]]
+  KARAKEEP_OAUTH_CLIENT_SECRET = [[KARAKEEP_OAUTH_CLIENT_SECRET]]
+  KARAKEEP_BROWSER_TOKEN = [[KARAKEEP_BROWSER_TOKEN]]
+  KARAKEEP_OPENAI_API_KEY = [[LLAMACPP_API_KEY]]
+  KARAKEEP_OPENAI_BASE_URL = http://llamacpp:8080/v1
+  KARAKEEP_INFERENCE_TEXT_MODEL = qwen4-35b
+  KARAKEEP_INFERENCE_IMAGE_MODEL = qwen4-35b
+  KARAKEEP_INFERENCE_ENABLE_AUTO_TAGGING = true
+  KARAKEEP_INFERENCE_ENABLE_AUTO_SUMMARIZATION = true
+  KARAKEEP_INFERENCE_JOB_TIMEOUT_SEC = 120
+  KARAKEEP_INFERENCE_OUTPUT_SCHEMA = structured
+  KARAKEEP_INFERENCE_CONTEXT_LENGTH = 8192
+  KARAKEEP_INFERENCE_MAX_OUTPUT_TOKENS = 64000
+  KARAKEEP_INFERENCE_FETCH_TIMEOUT_SEC = 300
+  KARAKEEP_EMBEDDING_TEXT_MODEL = qwen3-embedding:8b
+  KARAKEEP_EMBEDDING_DIMENSIONS = 4096
+"""
+
+##
+
+[[stack]]
 name = "komodo-core"
 description = "Self-hosted infrastructure automation platform with CI/CD, builds, deployments, and server monitoring. Docs: https://komo.do. Github: https://github.com/mbecker20/komodo"
 tags = ["oracle", "unraid", "sync"]
