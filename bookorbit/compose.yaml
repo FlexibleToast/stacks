@@ -4,6 +4,7 @@ services:
     image: ${BOOKORBIT_IMAGE}:${BOOKORBIT_VERSION}
     restart: ${BOOKORBIT_RESTART:-unless-stopped}
     init: true
+    command: ["sh", "-c", "umask 000 && exec sh /app/entrypoint.sh"]
     depends_on:
       bookorbit-postgres:
         condition: service_healthy
