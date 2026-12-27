@@ -46,4 +46,4 @@ services:
       MEILI_ENV: production
       MEILI_HTTP_ADDR: 0.0.0.0:7700
     volumes:
-      - ${CONTAINER_DATA}/karakeep/meili:/meili_data:rw
+      - ${CONTAINER_DATA}/karakeep-meilisearch:/meili_data:rw
