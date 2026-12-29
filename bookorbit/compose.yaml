@@ -26,6 +26,8 @@ services:
       PUID: ${BOOKORBIT_USER_ID:-99}
       PGID: ${BOOKORBIT_GROUP_ID:-100}
       NODE_MAX_OLD_SPACE_SIZE: auto
+      READ_ALOUD_WORKER_URL: ${BOOKORBIT_READ_ALOUD_WORKER_URL}
+      READ_ALOUD_WORKER_TOKEN: ${BOOKORBIT_READ_ALOUD_WORKER_TOKEN}
     volumes:
       - ${CONTAINER_DATA}/bookorbit/data:/data:rw
     read_only: true
@@ -66,3 +68,32 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
+
+  bookorbit-read-aloud:
+    container_name: bookorbit-read-aloud
+    image: ${BOOKORBIT_READ_ALOUD_WORKER_IMAGE}:${BOOKORBIT_VERSION}
+    restart: ${BOOKORBIT_RESTART:-unless-stopped}
+    user: "${BOOKORBIT_USER_ID:-99}:${BOOKORBIT_GROUP_ID:-100}"
+    depends_on:
+      bookorbit:
+        condition: service_healthy
+    environment:
+      READ_ALOUD_WORKER_TOKEN: ${BOOKORBIT_READ_ALOUD_WORKER_TOKEN}
+      READ_ALOUD_LIBRARY_ROOTS: ${BOOKORBIT_READ_ALOUD_LIBRARY_ROOTS}
+      READ_ALOUD_WORK_ROOT: /data/read-aloud/jobs
+    expose:
+      - "8787"
+    volumes:
+      - ${CONTAINER_DATA}/bookorbit/data/read-aloud:/data/read-aloud:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+    healthcheck:
+      test: node -e "fetch('http://127.0.0.1:8787/health',{headers:{authorization:'Bearer '+process.env.READ_ALOUD_WORKER_TOKEN}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

@@ -7,3 +7,6 @@ services:
       - /mnt/user/xxx/Adult:/mnt/adult:rw
       - /mnt/user/downloads/complete/books:/bookdrop:rw
       - /mnt/user/downloads:/downloads:rw
+  bookorbit-read-aloud:
+    volumes:
+      - /mnt/user/media/Books:/books:ro

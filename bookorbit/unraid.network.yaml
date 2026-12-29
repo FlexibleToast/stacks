@@ -7,6 +7,9 @@ services:
   bookorbit-postgres:
     networks:
       - backend
+  bookorbit-read-aloud:
+    networks:
+      - backend
 
 networks:
   download:
