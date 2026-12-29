@@ -17,6 +17,7 @@ services:
       MEILI_MASTER_KEY: ${KARAKEEP_MEILI_KEY}
       BROWSER_WEBSOCKET_URL: ws://browserless:3000/chromium/playwright?token=${KARAKEEP_BROWSER_TOKEN}
       BROWSER_CONNECT_ONDEMAND: "true"
+      CRAWLER_PARSER_MEM_LIMIT_MB: ${KARAKEEP_CRAWLER_PARSER_MEM_LIMIT_MB}
     volumes:
       - ${CONTAINER_DATA}/karakeep:/data:rw
 

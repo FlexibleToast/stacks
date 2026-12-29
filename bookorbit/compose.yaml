@@ -81,8 +81,6 @@ services:
       READ_ALOUD_WORKER_TOKEN: ${BOOKORBIT_READ_ALOUD_WORKER_TOKEN}
       READ_ALOUD_LIBRARY_ROOTS: ${BOOKORBIT_READ_ALOUD_LIBRARY_ROOTS}
       READ_ALOUD_WORK_ROOT: /data/read-aloud/jobs
-    expose:
-      - "8787"
     volumes:
       - ${CONTAINER_DATA}/bookorbit/data/read-aloud:/data/read-aloud:rw
     read_only: true
