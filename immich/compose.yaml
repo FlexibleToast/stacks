@@ -46,6 +46,7 @@ services:
       - ${CONTAINER_DATA}/immich/libraries:/libraries:rw
       - ${CONTAINER_DATA}/immich/config:/config:rw
       - ${CONTAINER_DATA}/immich/modcache:/modcache:rw
+      - ${CONTAINER_DATA}/immich/cache:/cache:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/server/ping"]
       interval: 30s
