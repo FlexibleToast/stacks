@@ -10,7 +10,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-immich}
       POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---data-checksums}
     volumes:
-      - ${IMMICH_POSTGRES_DATA_DIR:-/mnt/user/appdata/immich-postgresql}:/var/lib/postgresql/data:rw
+      - ${IMMICH_POSTGRES_DATA_DIR}:/var/lib/postgresql/data:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
