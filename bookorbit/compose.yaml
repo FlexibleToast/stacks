@@ -74,6 +74,8 @@ services:
     image: ${BOOKORBIT_READ_ALOUD_WORKER_IMAGE}:${BOOKORBIT_VERSION}
     restart: ${BOOKORBIT_RESTART:-unless-stopped}
     user: "${BOOKORBIT_USER_ID:-99}:${BOOKORBIT_GROUP_ID:-100}"
+    cpus: ${BOOKORBIT_READ_ALOUD_WORKER_CPUS:-8}
+    mem_limit: ${BOOKORBIT_READ_ALOUD_WORKER_MEM_LIMIT:-32g}
     depends_on:
       bookorbit:
         condition: service_healthy
